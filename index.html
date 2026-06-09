@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿里山一日遊：小火車、神木與日出雲海全攻略</title>
+    <meta name="description" content="探索台灣阿里山五奇之美！提供森林小火車路線、祝山日出觀賞攻略與在地茶園行程。立即預訂專業導覽，開啟沉浸式森林療癒之旅。">
+    
+    <style>
+        /* ==========================================================================
+           1. 顏色與基底設定 (符合 60:30:10 比例)
+           - 主色相 (60%): 淡米色 #F9F6F0 (全頁背景)
+           - 輔助色相 (30%): 橄欖綠 #3B533A (導覽列、文字、主要區塊)
+           - 強調色相 (10%): 日出橘紅 #E0533C (CTA 按鈕、重點提示)
+           ========================================================================== */
+        :root {
+            --bg-color: #F9F6F0;       /* 60% 主色相 */
+            --primary-color: #3B533A;  /* 30% 輔助色相 */
+            --accent-color: #E0533C;   /* 10% 強調色相 */
+            --text-dark: #2B3A2A;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. 固定式導覽列 (Sticky Navbar)
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #C2D5A7; /* 淺綠互動色 */
+        }
+
+        /* ==========================================================================
+           3. Hero Section 主視覺區 (包含滿版、大氣、視差滾動意象與 CTA 按鈕)
+           ========================================================================== */
+        .hero {
+            height: 85vh;
+            /* 使用 Unsplash 高畫質阿里山茶園/森林意象圖 */
+            background: linear-gradient(rgba(43, 58, 42, 0.5), rgba(43, 58, 42, 0.5)), 
+                        url('https://images.unsplash.com/photo-1583398031093-6c075ec9000a?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            background-attachment: fixed; /* 視差滾動效果 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        /* 全頁只能有一個 h1 標題 (SEO 規範) */
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+        }
+
+        /* CTA Button 行動呼籲按鈕 (最顯眼的 10% 強調色) */
+        .cta-btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(224, 83, 60, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background-color: #cc452e;
+            box-shadow: 0 6px 20px rgba(224, 83, 60, 0.6);
+        }
+
+        /* ==========================================================================
+           4. 公用區塊與卡片式設計 (Card Design & RWD)
+           ========================================================================== */
+        .section-container {
+            padding: 70px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 景點大標題 h2 (SEO 規範) */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* Grid 版面配置符合 RWD 自動排列 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* 現代極簡風陰影 */
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* 滑鼠 Hover 特效 (放大與加深陰影) */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: #556b54;
+            text-align: justify;
+        }
+
+        /* ==========================================================================
+           5. Carousel 輪播圖區區塊
+           ========================================================================== */
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 300%; /* 三張圖 */
+            animation: slide 12s infinite ease-in-out;
+        }
+
+        .carousel-slide {
+            width: 100%;
+            height: 450px;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: var(--white);
+            width: 100%;
+            padding: 30px 25px 20px;
+            text-align: left;
+        }
+
+        /* 簡單的自動輪播動畫 */
+        @keyframes slide {
+            0%, 25% { transform: translateX(0); }
+            33%, 58% { transform: translateX(-33.33%); }
+            66%, 91% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* ==========================================================================
+           6. Accordion 手風琴選單 (FAQ 行程規畫)
+           ========================================================================== */
+        .accordion-item {
+            background-color: var(--white);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+
+        /* 利用隱藏的 checkbox 來達成無寫 JavaScript 的手風琴切換 */
+        .accordion-input {
+            display: none;
+        }
+
+        .accordion-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+            background-color: #f0ede6;
+            transition: background-color 0.3s;
+        }
+
+        .accordion-label:hover {
+            background-color: #e6e2da;
+        }
+
+        .accordion-label::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            padding: 0 20px;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: var(--white);
+            color: #556b54;
+            font-size: 0.95rem;
+        }
+
+        /* 當被勾選時展開內容，並將符號旋轉 */
+        .accordion-input:checked ~ .accordion-content {
+            max-height: 200px;
+            padding: 20px;
+        }
+
+        .accordion-input:checked ~ .accordion-label::after {
+            content: '−';
+        }
+
+        /* ==========================================================================
+           7. 頁尾 (Footer)
+           ========================================================================== */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        /* ==========================================================================
+           8. RWD 響應式額外微調 (手機板優化)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .carousel-slide {
+                height: 300px;
+            }
+            .section-container {
+                padding: 50px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🌲 漫步阿里山</div>
+        <ul class="nav-links">
+            <li><a href="#attractions">熱門景點</a></li>
+            <li><a href="#gallery">四季美景</a></li>
+            <li><a href="#itinerary">行程規畫</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>漫步雲端：阿里山神木與鐵道之旅</h1>
+        <p>跟隨森林鐵道的鳴笛聲，穿梭在終年繚繞的雲霧與千年神木群中，體驗台灣最動人的日出與高山茶園風光。</p>
+        <a href="#itinerary" class="cta-btn">立即預訂專屬導覽</a>
+    </header>
+
+    <section class="section-container" id="attractions">
+        <h2 class="section-title">阿里山必訪三大仙境</h2>
+        <div class="card-grid">
+            
+            <article class="card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="祝山日出雲海" loading="lazy">
+                <div class="card-content">
+                    <h3>祝山日出與翻騰雲海</h3>
+                    <p>搭乘清晨的祝山觀日火車，迎接躍出玉山山脈的第一道曙光。當金黃光芒灑落在翻滾的雲海上，那一刻的震撼將成為一生的珍貴記憶。</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?auto=format&fit=crop&w=600&q=80" alt="阿里山森林小火車" loading="lazy">
+                <div class="card-content">
+                    <h3>百年阿里山森林小火車</h3>
+                    <p>世界三大登山鐵道之一，紅色經典小火車穿梭於高聳入雲的檜木林間。獨特的「Z」字型爬升與獨立山螺旋路段，展現了極致的鐵道工藝。</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" alt="巨木群棧道" loading="lazy">
+                <div class="card-content">
+                    <h3>巨木群棧道森林療癒</h3>
+                    <p>漫步在精心規劃的木棧道上，四周環繞著數十棵超越千年的紅檜神木。深深吸一口充滿芬多精與檜木香氣的清涼空氣，洗滌城市的喧囂。</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="section-container" id="gallery">
+        <h2 class="section-title">探索阿里山四季風情</h2>
+        <div class="carousel-container">
+            <div class="carousel-track">
+                
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80" alt="春季櫻花" loading="lazy">
+                    <div class="carousel-caption">
+                        <h3>春櫻盛開的鐵道絕景</h3>
+                        <p>每年三月至四月，粉嫩的吉野櫻與日系蒸汽火車相映成趣，是攝影愛好者不可錯過的盛宴。</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80" alt="夏季茶園" loading="lazy">
+                    <div class="carousel-caption">
+                        <h3>夏季翠綠的高山茶園</h3>
+                        <p>炎炎夏日來到平均20度的阿里山避暑，走進雲霧繚繞的茶區，品嚐最頂級的阿里山高山烏龍茶。</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80" alt="秋季晚霞" loading="lazy">
+                    <div class="carousel-caption">
+                        <h3>秋冬限定的縹緲慈雲晚霞</h3>
+                        <p>秋冬季節氣流穩定，慈雲寺與對高岳是觀賞絕美高山晚霞與波瀾壯闊雲海的最佳季節。</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container" id="itinerary">
+        <h2 class="section-title">沉浸式一日遊行程規畫</h2>
+        
+        <div class="accordion-item">
+            <input type="checkbox" id="step1" class="accordion-input">
+            <label for="step1" class="accordion-label">AM 04:30 - 07:00 | 祝山觀日出與雲海體驗</label>
+            <div class="accordion-content">
+                <p>清晨於阿里山車站搭乘觀日祝山線小火車，抵達全台海拔最高的祝山車站。前往觀景台一睹朝陽由玉山群峰躍出的經典感動，並欣賞壯麗的低空雲海翻騰。</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <input type="checkbox" id="step2" class="accordion-input">
+            <label for="step2" class="accordion-label">AM 08:30 - 11:30 | 巨木群棧道與姊妹潭漫步</label>
+            <div class="accordion-content">
+                <p>享用完早餐後，前往受鎮宮出發。漫步於巨木群棧道，瞻仰28號千歲神木，沿途經過平靜如鏡的姊妹潭與三代木，享受被芬多精包圍的森林浴森林療癒之旅。</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <input type="checkbox" id="step3" class="accordion-input">
+            <label for="step3" class="accordion-label">PM 13:00 - 15:30 | 水社寮車站與在地高山茶席</label>
+            <div class="accordion-content">
+                <p>午後前往寧靜的鐵道秘境水社寮車站，在專業茶師引導下，於竹林或茶園旁體驗在地高山茶席，細細品味阿里山茶特有的「山頭氣」與回甘喉韻。</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#" class="cta-btn" onclick="alert('感謝您的預約！專人將於24小時內與您聯繫。')">立即線上報名導覽</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 阿里山數位行銷實戰網頁. All Rights Reserved.</p>
+        <p>網頁設計實戰課程作業 | 指導教授：王錦裕老師</p>
+    </footer>
+
+</body>
+</html>
